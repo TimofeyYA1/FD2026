@@ -6,11 +6,7 @@ class TomatoBush(private val variety: String? = null) {
     private var countSuccess = 0
     private val array = mutableListOf<Tomato>()
     fun water(can: WateringCan) {
-        try {
-            can.pour()
-        } catch (e: EmptyWateringCanException) {
-            return
-        }
+        can.pour()
         countSuccess++
         if (countSuccess % 3 == 0) {
             array.add(Tomato(variety))
