@@ -2,25 +2,29 @@ name: Семинар 4
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [main, seminar4-current]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  tests:
-    name: ${{ matrix.suite }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
+  smoke:
+    if: github.repository == 'TimofeyYA1/FD2026'
+    name: ${{ matrix.os }} · запуск и сборка тестов
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        suite: [Task01Test, Task02Test, Task03Test, Task04Test, Task05Test]
+        include:
+          - os: ubuntu-latest
+            wrapper: ./gradlew
+          - os: windows-latest
+            wrapper: .\gradlew.bat
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,8 +33,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '26'
-      - name: Сборка и запуск
-        run: ./System/gradlew -p System --no-daemon --console=plain -q :seminar-4:test --tests '*${{ matrix.suite }}'
-      - name: Результаты тестов
-        if: ${{ !cancelled() }}
-        run: python3 .github/scripts/results.py '${{ matrix.suite }}'
+      - name: Запустить примеры и собрать тесты
+        shell: pwsh
+        env:
+          WRAPPER: ${{ matrix.wrapper }}
+        run: |
+          $tasks = @(':prepareKotlinBuildScriptModel', ':seminar-4:prepareKotlinBuildScriptModel', ':seminar-4:testClasses')
+          if ($env:GITHUB_REPOSITORY -eq 'TimofeyYA1/FD2026' -and $env:GITHUB_EVENT_NAME -eq 'push') {
+            $tasks += @(1..9 | ForEach-Object { ':seminar-4:runTask{0:00}' -f $_ })
+          }
+          & $env:WRAPPER --no-daemon --console=plain @tasks
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

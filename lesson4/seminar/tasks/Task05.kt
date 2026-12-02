@@ -1,11 +1,11 @@
 package seminar4
 
-/**
- * 5. Реши, можно ли зарегистрировать участника. requested — запрошенное число мест
- * после разбора (положительный Int или null), remaining — сколько мест осталось (0 или больше).
- * Верни ровно одну из строк: "Неверное количество мест", если requested == null;
- * "Мест не хватает", если requested больше remaining; "Зарегистрирован" в остальных случаях.
- * Примеры: (null, 3) → "Неверное количество мест", (4, 3) → "Мест не хватает",
- * (3, 3) → "Зарегистрирован". Повтори smart cast после проверки на null.
- */
-fun registrationStatus(requested: Int?, remaining: Int): String {}
+fun registrationStatus(requested: Int?, remaining: Int): String = when {
+    requested == null -> "Неверное количество мест"
+    requested > remaining -> "Мест не хватает"
+    else -> "Зарегистрирован"
+}
+
+fun main() {
+    println(registrationStatus(3, 3))
+}
