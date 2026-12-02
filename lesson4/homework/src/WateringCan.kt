@@ -13,10 +13,3 @@ class WateringCan(private val capacity: Int = 2) {
         water = capacity
     }
 }
-
-fun main() {
-    val a: WateringCan = WateringCan()
-    a.pour()
-    a.pour()
-    a.pour()
-}

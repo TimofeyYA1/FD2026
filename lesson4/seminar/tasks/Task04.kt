@@ -26,6 +26,6 @@ fun checkedCapacity(raw: String?, onFinish: () -> Unit): Int {
 }
 
 fun main() {
-    val capacity = checkedCapacity("25") { println("Проверка завершена") }
+    val capacity = checkedCapacity("abc") { println("Проверка завершена") }
     println(capacity)
 }
