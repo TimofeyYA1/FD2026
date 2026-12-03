@@ -11,4 +11,7 @@ package seminar5
  * Пример: очередь [10, 20, 1, 30], индекс 1. Вернётся 20,
  * а в очереди останется [10, 1, 30]. Участник с ID 1 не удаляется.
  */
-fun removeAtOrNull(queue: MutableList<Int>, index: Int): Int? = TODO()
+fun removeAtOrNull(queue: MutableList<Int>, index: Int): Int?{
+    if (index < 0 || index >= queue.size) return null
+    return queue.removeAt(index)
+}
