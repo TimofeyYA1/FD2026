@@ -5,9 +5,24 @@ sealed interface HarvestResult {
     data object NotRipe : HarvestResult
 }
 
-fun tryHarvest(bush: TomatoBush): HarvestResult = TODO("Задание 4")
+fun tryHarvest(bush: TomatoBush): HarvestResult {
+    return try{
+        HarvestResult.Picked(bush.harvest())
+    }catch(e: NoTomatoException){
+        HarvestResult.NotRipe
+    }
+}
 
-fun showHarvest(bush: TomatoBush): Unit = TODO("Задание 5")
+fun showHarvest(bush: TomatoBush): Unit {
+    try{
+        when(val show = tryHarvest(bush)){
+            is HarvestResult.Picked -> println("Собрали: ${show.tomato.label()}")
+            is HarvestResult.NotRipe -> println("Собирать пока рано")
+        }
+    } finally{
+        println("Осмотр завершён")
+    }
+}
 
 fun main() {
     val bush = TomatoBush("  Черри  ")
