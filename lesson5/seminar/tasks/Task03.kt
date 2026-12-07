@@ -13,4 +13,11 @@ data class Attempt(val playerId: Int, val score: Int)
  * Пример: [(17, 7), (29, 8), (17, 7), (17, 3)]
  * превращается в {17=[7, 7, 3], 29=[8]}.
  */
-fun groupAttempts(attempts: List<Attempt>): Map<Int, List<Int>> = TODO()
+fun groupAttempts(attempts: List<Attempt>): Map<Int, List<Int>> {
+    val result = mutableMapOf<Int, List<Int>>()
+    for (attempt in attempts) {
+        val cur = result.getOrDefault(attempt.playerId, emptyList())
+        result[attempt.playerId] = cur+attempt.score
+    }
+    return result
+}
