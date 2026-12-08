@@ -12,4 +12,8 @@ package seminar5
  * После appendEntries<Number>(source, destination) результат в destination:
  * ["Квиз", 9, 7]. Объясни, почему для source тут out, а для destination in.
  */
-fun <T> appendEntries(source: MutableList<out T>, destination: MutableList<in T>): Unit = TODO()
+fun <T> appendEntries(source: MutableList<out T>, destination: MutableList<in T>): Unit {
+    for (item in source) {
+        destination.add(item)
+    }
+}

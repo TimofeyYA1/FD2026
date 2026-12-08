@@ -13,7 +13,12 @@ package seminar5
  * Первый снимок [7, 9], следующий [7, 9, 7].
  */
 class EventLog<T> {
-    fun record(value: T): Unit = TODO()
+    private val entries = mutableListOf<T>()
+    fun record(value: T): Unit {
+        entries.add(value)
+    }
 
-    fun snapshot(): List<T> = TODO()
+    fun snapshot(): List<T> {
+        return entries.toList()
+    }
 }
