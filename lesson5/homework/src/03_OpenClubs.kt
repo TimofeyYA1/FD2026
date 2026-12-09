@@ -10,4 +10,14 @@ package homework5
  * Пример: {"Роботы": 0, "Медиа": 0, "Шахматы": 2} -> {"Шахматы": 2}.
  * Подсказка: filterValues проверяет значения, но оставляет пары целиком.
  */
-fun openClubs(remaining: Map<String, Int>): Map<String, Int> = TODO("Задание 3")
+fun openClubs(remaining: Map<String, Int>): Map<String, Int> {
+    val can = mutableMapOf<String, Int>()
+    var N: Int
+    for (i in remaining.keys) {
+        N = remaining[i] ?: continue
+        if (N > 0) {
+            can[i] = N
+        }
+    }
+    return can
+}
