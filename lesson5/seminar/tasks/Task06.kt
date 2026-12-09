@@ -18,4 +18,7 @@ data class AttendanceReport(
  * Пример: [17, 29, 17] и [29, 42]. both = {29}, atLeastOne = {17, 29, 42},
  * exactlyOne = {17, 42}. Каждое множество может быть пустым.
  */
-fun attendanceReport(firstDay: Iterable<Int>, secondDay: Iterable<Int>): AttendanceReport = TODO()
+fun attendanceReport(firstDay: Iterable<Int>, secondDay: Iterable<Int>): AttendanceReport {
+    val a = (firstDay subtract secondDay) union (secondDay subtract firstDay)
+    return AttendanceReport(firstDay union secondDay, firstDay intersect secondDay, a) 
+}
