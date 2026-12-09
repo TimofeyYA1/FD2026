@@ -11,4 +11,10 @@ package homework5
  * Пример: [101, 202] и {101: 0, 202: 1} -> 202 (число, а не строка).
  * K — имя параметра типа, как T в примерах с дженериками.
  */
-fun <K : Any> findClubByKey(preferences: List<K>, seats: Map<K, Int>): K? = TODO("Задание 4")
+fun <K : Any> findClubByKey(preferences: List<K>, seats: Map<K, Int>): K? {
+    for (a in preferences){
+        val free = seats.getOrDefault(a,0)
+        if (free > 0) return a
+    }
+    return null
+}
