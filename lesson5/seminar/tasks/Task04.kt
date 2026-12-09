@@ -12,7 +12,9 @@ data class Player(val id: Int, val scores: MutableList<Int>)
  * Подсказка: достаточно конструктора Player(...). Отдельный изменяемый
  * список можно получить через toMutableList(). Метод copy() не обязателен.
  */
-fun copyElement(player: Player): Player = TODO()
+fun copyElement(player: Player): Player {
+    return Player(player.id, player.scores.toMutableList())
+}
 
 /**
  * Часть 2. Сделай снимок списка любого типа T. Для каждого элемента
@@ -25,4 +27,10 @@ fun copyElement(player: Player): Player = TODO()
  * Потом игроку добавили 10, а исходный состав очистили. В снимке
  * по-прежнему игрок 17 с баллами [7, 9].
  */
-fun <T> snapshotList(list: List<T>, copyElement: (T) -> T): List<T> = TODO()
+fun <T> snapshotList(list: List<T>, copyElement: (T) -> T): List<T> {
+    val result = mutableListOf<T>()
+    for (item in list) {
+        result.add(copyElement(item))
+    }
+    return result
+}
