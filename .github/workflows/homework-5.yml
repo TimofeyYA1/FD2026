@@ -1,0 +1,64 @@
+name: ДЗ 5 · Запись в кружки
+
+on:
+  push:
+    branches: [main, 'homework-5*']
+    paths:
+      - 'lesson5/homework/**'
+      - '.github/workflows/homework-5.yml'
+      - '.github/scripts/check-homework-5.sh'
+      - '.github/scripts/Homework5Results.java'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lesson5/homework/**'
+
+permissions:
+  contents: read
+
+jobs:
+  clubs:
+    name: Проверка кружков
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Код курса и открытые тесты
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: course
+          persist-credentials: false
+      - name: Исходники решения из PR
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          path: submission
+          persist-credentials: false
+      - name: Проверить файлы PR и подставить решение
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bash course/.github/scripts/check-homework-5.sh course submission "$BASE_SHA"
+      - name: Установить JDK 26
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '26'
+      - name: Проверить сборку заготовок
+        if: github.event_name == 'push' && github.ref_name == 'main'
+        working-directory: course
+        run: ./gradlew --no-daemon --console=plain :homework-5:testClasses
+      - name: Прогнать основные тесты
+        id: club_tests
+        if: github.event_name == 'pull_request' || github.ref_name != 'main'
+        continue-on-error: true
+        working-directory: course
+        run: ./gradlew --no-daemon --console=plain :homework-5:test
+      - name: Результаты проверки
+        if: ${{ !cancelled() && (steps.club_tests.outcome == 'success' || steps.club_tests.outcome == 'failure') }}
+        env:
+          TEST_OUTCOME: ${{ steps.club_tests.outcome }}
+        working-directory: course
+        run: java .github/scripts/Homework5Results.java lesson5/homework/build/test-results/test "$TEST_OUTCOME" "$GITHUB_STEP_SUMMARY"
