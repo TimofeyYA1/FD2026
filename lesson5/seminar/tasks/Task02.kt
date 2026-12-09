@@ -13,11 +13,5 @@ package seminar5
  * В team останется {20, 30}, ответ — {10}.
  */
 fun keepPresent(team: MutableSet<Int>, checkedIn: Set<Int>): Set<Int> {
-    var a = MutableSetOf<Int>()
-    for (i in checkedIn) {
-        var x=team[i]
-        a.add()
-        team.remove(i)
-    }
-    return a
+
 }
