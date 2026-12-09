@@ -14,4 +14,8 @@ package homework5
  *
  * Подсказка: используй firstOrNull совместно с getOrDefault.
  */
-fun findClub(preferences: List<String>, seats: Map<String, Int>): String? = TODO("Задание 1")
+fun findClub(preferences: List<String>, seats: Map<String, Int>): String? {
+    var res: String? = "";
+    res = preferences.firstOrNull {seats.getOrDefault(it, 0) > 0};
+    return res
+}
