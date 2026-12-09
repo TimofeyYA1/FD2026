@@ -11,3 +11,6 @@ project(":homework-4").projectDir = file("lesson4/homework")
 
 include(":seminar-5")
 project(":seminar-5").projectDir = file("lesson5/seminar")
+
+include(":homework-5")
+project(":homework-5").projectDir = file("lesson5/homework")
