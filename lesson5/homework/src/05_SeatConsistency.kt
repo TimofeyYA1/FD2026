@@ -20,4 +20,31 @@ fun hasConsistentSeats(
     limits: Map<String, Int>,
     assigned: Map<String, String>,
     remaining: Map<String, Int>,
-): Boolean = TODO("Задание 5")
+): Boolean {
+    if (limits.keys != remaining.keys) {
+        return false
+    }
+
+    val count = mutableMapOf<String, Int>()
+
+    for (i in assigned.values) {
+        if (i !in limits) {
+            return false
+        }
+        count[i] = count.getOrDefault(i, 0) + 1
+    }
+
+    for (i in limits.keys) {
+        val left = remaining.getValue(i)
+
+        if (left < 0) {
+            return false
+        }
+
+        if (count.getOrDefault(i, 0) + left != limits.getValue(i)) {
+            return false
+        }
+    }
+
+    return true
+}
