@@ -20,4 +20,20 @@ fun hasConsistentSeats(
     limits: Map<String, Int>,
     assigned: Map<String, String>,
     remaining: Map<String, Int>,
-): Boolean = TODO("Задание 5")
+    ): Boolean {
+    if (limits.keys != remaining.keys) return false
+    if (assigned.values.any { club -> club !in limits }) return false
+
+    val assignedCounts = assigned.values.groupingBy { it }.eachCount()
+
+    for ((club, limit) in limits) {
+        val remainingSeats = remaining.getValue(club)
+        val assignedCount = assignedCounts.getOrDefault(club, 0)
+
+        if (remainingSeats < 0 || assignedCount != limit - remainingSeats) {
+            return false
+        }
+    }
+
+    return true
+}
