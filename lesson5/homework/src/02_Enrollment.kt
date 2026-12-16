@@ -1,5 +1,7 @@
 package homework5
 
+import jdk.internal.net.http.common.Utils.remaining
+
 data class Application(val student: String, val preferences: List<String>)
 
 data class Enrollment(
@@ -30,4 +32,18 @@ data class Enrollment(
  * Подсказка: сделай рабочую копию лимитов через toMutableMap(). После выбора
  * кружка он точно есть в карте остатков, поэтому можно использовать getValue.
  */
-fun enroll(applications: List<Application>, limits: Map<String, Int>): Enrollment = TODO("Задание 2")
+fun enroll(applications: List<Application>, limits: Map<String, Int>): Enrollment {
+    val upd = limits.toMutableMap()
+    val assigned = mutableMapOf<String, String>()
+    val waiting = mutableListOf<String>()
+    applications.forEach {
+        val a = findClub(it.preferences, upd)
+        if (a != null) {
+            assigned[it.student] = a
+            upd[a] = upd.getValue(a) - 1
+        } else {
+            waiting.add(it.student)
+        }
+    }
+    return Enrollment(assigned, waiting, upd)
+}
