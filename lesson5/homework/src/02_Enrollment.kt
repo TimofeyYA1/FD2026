@@ -1,13 +1,10 @@
 package homework5
-
 data class Application(val student: String, val preferences: List<String>)
-
 data class Enrollment(
     val assigned: Map<String, String>,
     val waiting: List<String>,
     val remaining: Map<String, Int>,
 )
-
 /**
  * 2. Распредели места.
  *
@@ -30,4 +27,23 @@ data class Enrollment(
  * Подсказка: сделай рабочую копию лимитов через toMutableMap(). После выбора
  * кружка он точно есть в карте остатков, поэтому можно использовать getValue.
  */
-fun enroll(applications: List<Application>, limits: Map<String, Int>): Enrollment = TODO("Задание 2")
+fun enroll(applications: List<Application>, limits: Map<String, Int>): Enrollment{
+    val assigned = mutableMapOf<String, String>()
+    val waiting = mutableListOf<String>()
+    val remaining = limits.toMutableMap()
+    for (application in applications) {
+        val chosenClub = findClub(application.preferences, remaining)
+        if (chosenClub != null) {
+            assigned[application.student] = chosenClub
+            remaining[chosenClub] = remaining.getValue(chosenClub) - 1
+        }
+        else {
+            waiting.add(application.student)
+        }
+    }
+    return Enrollment(
+        assigned = assigned,
+        waiting = waiting,
+        remaining = remaining
+    )
+}
