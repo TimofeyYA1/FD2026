@@ -10,4 +10,13 @@ package seminar5
  *
  * Примеры: ["Ира"] даёт ["Ира"], [7, 9, 7] даёт [7, 7], [] даёт [].
  */
-fun <T> firstAndLast(items: List<T>): List<T> = TODO()
+fun <T> firstAndLast(items: List<T>): List<T> {
+    val result = mutableListOf<T>()
+    if (items.isEmpty()) return result
+    if(items.size == 1) result.add(items[0])
+    else {
+        result.add(items[0])
+        result.add(items[items.size -1])
+    }
+    return result
+}

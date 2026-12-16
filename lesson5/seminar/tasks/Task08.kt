@@ -13,4 +13,12 @@ package seminar5
  * Пример: scores = [8, 9, 4, 7], from = 1, until = 3, lateScores = [6, 4].
  * Ответ [4, 4, 6, 9]. Исходные scores и lateScores не меняются.
  */
-fun previewScores(scores: List<Int>, from: Int, until: Int, lateScores: Iterable<Int>): List<Int> = TODO()
+fun previewScores(scores: List<Int>, from: Int, until: Int, lateScores: Iterable<Int>): List<Int> {
+    val result = mutableListOf<Int>()
+    for(i in from until until){
+        result.add(scores[i])
+    }
+    result.addAll(lateScores)
+    result.sort()
+    return result
+}
