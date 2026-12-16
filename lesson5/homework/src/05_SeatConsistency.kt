@@ -27,7 +27,7 @@ fun hasConsistentSeats(
         val enrolled = assigned.values.count { it == club }
         val left = remaining.getOrDefault(club, 0)
         left >= 0 && enrolled + left == limit
-    }.
+    }
     return sameClubs && everyoneInKnownClub && arithmeticConsistent
 }
 
