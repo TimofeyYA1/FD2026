@@ -16,8 +16,34 @@ package homework5
  * Если после записи Иры осталось 2 места — false.
  * Подсказка: в assigned.values есть названия кружков с повторами.
  */
+
+
 fun hasConsistentSeats(
     limits: Map<String, Int>,
     assigned: Map<String, String>,
     remaining: Map<String, Int>,
-): Boolean = TODO("Задание 5")
+): Boolean {
+    if (limits.keys != remaining.keys) {
+        return false
+    }
+
+    val counts = mutableMapOf<String, Int>()
+    for (club in assigned.values) {
+        if (club !in limits) {
+            return false
+        }
+        counts[club] = counts.getOrDefault(club, 0) + 1
+    }
+
+    for ((club, left) in remaining) {
+        if (left < 0) {
+            return false
+        }
+        val used = counts.getOrDefault(club, 0)
+        if (used + left != limits.getValue(club)) {
+            return false
+        }
+    }
+
+    return true
+}
