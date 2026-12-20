@@ -1,9 +1,22 @@
 package homework
 
-class EmptyWateringCanException : IllegalStateException("Лейка пуста")
+class EmptyWateringCanException :
+    RuntimeException("Лейка пустая")
 
-class WateringCan(private val capacity: Int = 2) {
-    init { TODO("Задание 2") }
-    fun pour(): Unit = TODO("Задание 2")
-    fun refill(): Unit = TODO("Задание 2")
+class WateringCan(val volume: Int = 2) {
+
+    init {
+        require(volume > 0) { "Объём лейки должен быть положительным" }
+    }
+
+    private var portions = volume
+
+    fun pour() {
+        if (portions == 0) throw EmptyWateringCanException()
+        portions--
+    }
+
+    fun refill() {
+        portions = volume
+    }
 }
