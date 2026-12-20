@@ -16,3 +16,4 @@ package homework5
  */
 fun findClub(preferences: List<String>, seats: Map<String, Int>): String? =
     preferences.firstOrNull { seats.getOrDefault(it, 0) > 0 }
+
