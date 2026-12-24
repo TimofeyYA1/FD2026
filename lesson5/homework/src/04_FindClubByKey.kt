@@ -1,6 +1,8 @@
 package homework5
 
+
 /**
+ * 4
  * 4. Найди кружок по названию или ID.
  *
  * Реши задачу 1 для любого типа ключей K. Один K связывает элементы preferences,
@@ -11,4 +13,6 @@ package homework5
  * Пример: [101, 202] и {101: 0, 202: 1} -> 202 (число, а не строка).
  * K — имя параметра типа, как T в примерах с дженериками.
  */
-fun <K : Any> findClubByKey(preferences: List<K>, seats: Map<K, Int>): K? = TODO("Задание 4")
+fun <K : Any> findClubByKey(preferences: List<K>, seats: Map<K, Int>): K? {
+    return preferences.firstOrNull() { seats.getOrDefault(it, 0) > 0 }
+}
