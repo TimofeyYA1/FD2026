@@ -1,6 +1,8 @@
 package homework5
 
+
 /**
+ * 1
  * 1. Найди первый доступный кружок.
  *
  * preferences — названия кружков в порядке предпочтения ученика.
@@ -14,4 +16,6 @@ package homework5
  *
  * Подсказка: используй firstOrNull совместно с getOrDefault.
  */
-fun findClub(preferences: List<String>, seats: Map<String, Int>): String? = TODO("Задание 1")
+fun findClub(preferences: List<String>, seats: Map<String, Int>): String? {
+    return preferences.firstOrNull() {seats.getOrDefault(it, 0) > 0}
+}
